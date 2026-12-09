@@ -1,0 +1,32 @@
+# Passage quotidien sans clé API (tâche planifiée Claude)
+
+Ces consignes servent à une tâche planifiée Claude qui fait tout le travail elle-même, avec l'abonnement
+Claude du candidat : pas de clé API, pas de serveur. Les règles sont les mêmes que dans le code de `cocow/`.
+
+## Fichiers (dossier partagé du projet)
+- Profil et règles : `outil/profil.toml` (critères, faits autorisés, règles de rédaction, exclusions).
+- CV de base : le plus récent de `candidatures/` (aujourd'hui `CV_Loic_Legrand_FR_2026-12-09.docx`).
+- Déjà vu : `veille/offres_vues.md` (offres) et `outil/deja_traitees.md` (entreprises préparées ou contactées).
+- Sorties : `candidatures/AAAA-MM-JJ/` (CV Word + PDF par entreprise).
+
+## Étapes
+1. **Repérer** (recherche web) : offres des 30 derniers jours, et entreprises à signaux des 6 derniers mois
+   (rachat, levée de fonds, croissance des effectifs, expansion, nouveau dirigeant), dans le rayon et les
+   secteurs du profil. Toujours l'URL exacte de la source.
+2. **Écarter** : exclusions et entreprises déjà contactées du profil, `deja_traitees.md`, l'onglet
+   *Candidatures* du Google Sheet, agences, moins de 10 personnes, hors rayon.
+3. **Noter** chaque opportunité de 0 à 100 avec une raison ; garder les 3 meilleures à 65 ou plus.
+4. **Contact** (CEO ou RH) : une adresse n'est « vérifiée » que si elle a été lue sur une page récupérée
+   (site, offre, presse), avec l'URL. Sinon, format déduit d'au moins une autre adresse nominative vérifiée
+   du domaine, signalé comme « déduit ». `jobs@`/`rh@` ensuite. `info@` en dernier recours seulement.
+   Ne jamais inventer une adresse.
+5. **CV** : écrire un JSON `{"titre", "accroche", "puces" (3), "competences" (recopiées du CV)}` puis
+   `python -m cocow render cv.json <CV de base> candidatures/AAAA-MM-JJ CV_Loic_Legrand_<Entreprise>`.
+   Corriger tout avertissement « chiffres absents ».
+6. **Email** : règles de `[redaction]` du profil ; offre = citer l'intitulé ; spontanée = citer l'actualité.
+   Signature du profil. Aucun chiffre hors des faits autorisés.
+7. **Gmail** : créer un brouillon par candidature (destinataire, objet, corps, CV PDF en pièce jointe si
+   possible). Ne rien envoyer sans l'accord écrit du candidat, sauf s'il a activé l'envoi direct.
+8. **Suivi** : ajouter chaque candidature dans l'onglet *Candidatures* (colonnes A à H, jamais I, statut
+   « À envoyer ») et l'entreprise dans `outil/deja_traitees.md`.
+9. **Compte rendu** court dans le fil : entreprises, pourquoi, destinataire et niveau de confiance de l'adresse.

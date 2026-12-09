@@ -15,7 +15,7 @@ Claude du candidat : pas de clé API, pas de serveur. Les règles sont les même
    secteurs du profil. Toujours l'URL exacte de la source.
 2. **Écarter** : exclusions et entreprises déjà contactées du profil, `deja_traitees.md`, l'onglet
    *Candidatures* du Google Sheet, agences, moins de 10 personnes, hors rayon.
-3. **Noter** chaque opportunité de 0 à 100 avec une raison ; garder les 3 meilleures à 65 ou plus.
+3. **Noter** chaque opportunité de 0 à 100 avec une raison ; garder les 5 meilleures à 65 ou plus.
 4. **Contact** (CEO ou RH) : une adresse n'est « vérifiée » que si elle a été lue sur une page récupérée
    (site, offre, presse), avec l'URL. Sinon, format déduit d'au moins une autre adresse nominative vérifiée
    du domaine, signalé comme « déduit ». `jobs@`/`rh@` ensuite. `info@` en dernier recours seulement.

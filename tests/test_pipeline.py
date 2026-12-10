@@ -181,8 +181,9 @@ def test_full_run_validation_mode(env, monkeypatch):
     texts = [p.text for p in cv.paragraphs]
     assert texts[1] == "Marketing pour une brasserie qui grandit"
     assert cv.paragraphs[1].runs[0].bold  # mise en forme conservée
-    assert texts[9] == "Stratégie de marque · Campagnes Meta"  # compétence inventée retirée
-    assert texts[10] == "Expérience professionnelle"
+    assert not any("+31" in t for t in texts)  # plus de puces chiffrées en haut du CV
+    assert texts[6] == "Stratégie de marque · Campagnes Meta"  # compétence inventée retirée
+    assert texts[7] == "Expérience professionnelle"
 
 
 def test_pattern_email_when_ceo_not_published(env, monkeypatch):

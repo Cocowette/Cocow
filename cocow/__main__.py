@@ -59,8 +59,8 @@ def render(json_file: str, base_cv: str, out_dir: str, filename: str) -> None:
     norm = {compose._norm(s): s for s in base.skills}
     unknown = [c for c in cv.competences if compose._norm(c) not in norm]
     cv.competences = [norm[compose._norm(c)] for c in cv.competences if compose._norm(c) in norm] or base.skills
-    if len(cv.puces) != 3:
-        raise SystemExit("Il faut exactement 3 puces.")
+    if cv.puces and len(cv.puces) != 3:
+        raise SystemExit("Il faut 0 puce (par défaut) ou exactement 3.")
     bad = compose.unknown_numbers(" ".join([cv.titre, cv.accroche, *cv.puces]), base.full_text)
     docx_path = compose.render_cv(base_cv, cv, Path(out_dir), filename)
     pdf = compose.to_pdf(docx_path)

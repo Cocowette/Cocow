@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Tableau de bord</h1>
+{% if not (profile_ok and cv_ok and gmail_ok) %}
+<section class="card warn">
+  <h2>Mise en route</h2>
+  <ul class="checks">
+    <li class="{{ 'ok' if profile_ok else 'ko' }}">Profil : copier <code>data/profil.example.toml</code> en <code>data/profil.toml</code> et le remplir</li>
+    <li class="{{ 'ok' if cv_ok else 'ko' }}">CV de base Word dans <code>data/</code></li>
+    <li class="{{ 'ok' if gmail_ok else 'ko' }}">Gmail : <code>GMAIL_ADDRESS</code> et <code>GMAIL_APP_PASSWORD</code> dans <code>.env</code></li>
+    <li class="{{ 'ok' if sheet_ok else 'opt' }}">Google Sheet de suivi (facultatif)</li>
+  </ul>
+</section>
+{% endif %}
+<div class="stats">
+  <a class="stat" href="/opportunites?statut=qualifiee"><b>{{ opp_counts.get('qualifiee', 0) }}</b><span>opportunités retenues</span></a>
+  <a class="stat" href="/file"><b>{{ counts.get('a_valider', 0) }}</b><span>candidatures à valider</span></a>
+  <a class="stat" href="/envoyees"><b>{{ counts.get('envoyee', 0) }}</b><span>envoyées</span></a>
+  <div class="stat"><b>{{ sends_today }}/{{ max_day }}</b><span>envois aujourd'hui</span></div>
+</div>
+<section class="card">
+  <h2>Mode d'envoi : {{ 'validation (rien ne part sans ton clic)' if mode == 'validation' else 'automatique (candidatures sûres seulement)' }}</h2>
+  <form method="post" action="/run"><button class="primary">Lancer une recherche maintenant</button></form>
+  <p class="muted">Une recherche : offres d'emploi, entreprises à signaux, tri, puis préparation des meilleures candidatures (contact, CV adapté, email). Compter 5 à 10 minutes.</p>
+</section>
+{% if followups %}
+<section class="card">
+  <h2>À relancer (plus de 7 jours sans réponse)</h2>
+  <ul>{% for a in followups %}<li>{{ a.company }} · envoyée le {{ a.sent_at|date_fr }} à {{ a.to_email }}</li>{% endfor %}</ul>
+</section>
+{% endif %}
+{% if last_run %}
+<section class="card">
+  <h2>Dernière recherche · {{ last_run.started_at|date_fr }}{% if not last_run.finished_at %} (en cours){% endif %}</h2>
+  <pre class="log">{{ last_run.log or 'Démarrage…' }}</pre>
+</section>
+{% endif %}
+{% endblock %}

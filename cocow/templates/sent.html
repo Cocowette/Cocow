@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Historique</h1>
+<table>
+<thead><tr><th>Date</th><th>Entreprise</th><th>Poste / signal</th><th>Destinataire</th><th>Statut</th><th>CV</th></tr></thead>
+<tbody>
+{% for a in apps %}
+<tr><td>{{ a.sent_at|date_fr }}</td><td>{{ a.company }}</td><td>{{ a.title }}</td><td>{{ a.to_email or '' }}</td>
+<td>{{ 'Envoyée' if a.status == 'envoyee' else 'Rejetée' }}</td><td><a href="/cv/{{ a.id }}">CV</a></td></tr>
+{% else %}<tr><td colspan="6" class="muted">Rien d'envoyé pour l'instant.</td></tr>{% endfor %}
+</tbody></table>
+{% endblock %}

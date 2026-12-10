@@ -24,9 +24,10 @@ Claude du candidat : pas de clé API, pas de serveur. Les règles sont les même
    `python -m cocow render cv.json <CV de base> candidatures/AAAA-MM-JJ CV_Loic_Legrand_<Entreprise>`.
    Corriger tout avertissement « chiffres absents ».
 6. **Email** : règles de `[redaction]` du profil ; offre = citer l'intitulé ; spontanée = citer l'actualité.
-   Signature du profil. Aucun chiffre hors des faits autorisés.
+   Signature du profil. Aucun résultat chiffré de client dans l'email (les chiffres restent dans le CV).
 7. **Gmail** : créer un brouillon par candidature (destinataire, objet, corps, CV PDF en pièce jointe si
-   possible). Ne rien envoyer sans l'accord écrit du candidat, sauf s'il a activé l'envoi direct.
+   possible). Le connecteur Gmail ne joint que les fichiers de /home/claude : copier d'abord le PDF
+   dans /home/claude/cv/. Ne rien envoyer sans l'accord écrit du candidat, sauf s'il a activé l'envoi direct.
 8. **Suivi** : ajouter chaque candidature dans l'onglet *Candidatures* (colonnes A à H, jamais I, statut
    « À envoyer ») et l'entreprise dans `outil/deja_traitees.md`.
 9. **Compte rendu** court dans le fil : entreprises, pourquoi, destinataire et niveau de confiance de l'adresse.

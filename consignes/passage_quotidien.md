@@ -20,11 +20,11 @@ Claude du candidat : pas de clé API, pas de serveur. Les règles sont les même
    (site, offre, presse), avec l'URL. Sinon, format déduit d'au moins une autre adresse nominative vérifiée
    du domaine, signalé comme « déduit ». `jobs@`/`rh@` ensuite. `info@` en dernier recours seulement.
    Ne jamais inventer une adresse.
-5. **CV** : écrire un JSON `{"titre", "accroche", "puces" (3), "competences" (recopiées du CV)}` puis
+5. **CV** : écrire un JSON `{"titre", "accroche", "puces": [], "competences" (recopiées du CV)}` (pas de puces chiffrées depuis le 10/12 : `render` retire celles du CV de base ; 1re phrase de l'accroche fixe, voir profil.toml) puis
    `python -m cocow render cv.json <CV de base> candidatures/AAAA-MM-JJ CV_Loic_Legrand_<Entreprise>`.
    Corriger tout avertissement « chiffres absents ».
 6. **Email** : règles de `[redaction]` du profil ; offre = citer l'intitulé ; spontanée = citer l'actualité.
-   Signature du profil. Aucun résultat chiffré de client dans l'email (les chiffres restent dans le CV).
+   Signature du profil. Aucun résultat chiffré de client, ni dans l'email ni en haut du CV.
 7. **Gmail** : créer un brouillon par candidature (destinataire, objet accrocheur tiré de la recherche (voir profil.toml), corps, CV PDF en pièce jointe si
    possible). Le connecteur Gmail ne joint que les fichiers de /home/claude : copier d'abord le PDF
    dans /home/claude/cv/. Ne rien envoyer sans l'accord écrit du candidat, sauf s'il a activé l'envoi direct.

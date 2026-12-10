@@ -92,7 +92,7 @@ def unknown_numbers(text: str, *allowed_sources: str) -> list[str]:
 class TailoredCV(BaseModel):
     titre: str = Field(description="Ligne de titre sous le nom, 6 à 12 mots")
     accroche: str = Field(description="Deux phrases maximum, adaptées à l'entreprise")
-    puces: list[str] = Field(description="Exactement 3 résultats chiffrés, repris des faits fournis")
+    puces: list[str] = Field(default_factory=list, description="Puces sous l'accroche ; vide = aucune (choix du candidat le 10/12)")
     competences: list[str] = Field(description="8 à 12 compétences choisies dans la liste fournie, les plus utiles d'abord")
 
 
@@ -134,15 +134,14 @@ CV actuel :
 Réécris uniquement le haut du CV pour cette entreprise, pour qu'il se lise en quelques secondes :
 - titre (actuel : « {base.title} ») ;
 - accroche de deux phrases maximum, qui dit pourquoi cette entreprise précisément ;
-- 3 puces de résultats chiffrés, choisies et reformulées à partir des puces actuelles et des faits autorisés ;
+- puces : liste vide (aucun résultat chiffré de client en haut du CV) ;
 - compétences : 8 à 12, recopiées mot pour mot dans cette liste, les plus utiles pour ce poste d'abord :
 {dumps(base.skills)}
 Ne change aucun chiffre. Ne dis jamais que le candidat dirige un département ou encadre une équipe."""
     cv = llm.structured(SYSTEM, prompt, TailoredCV)
     norm = {_norm(s): s for s in base.skills}
     cv.competences = [norm[_norm(c)] for c in cv.competences if _norm(c) in norm] or base.skills
-    if len(cv.puces) != 3:
-        cv.puces = (cv.puces + base.bullets)[:3]
+    cv.puces = []
     return cv
 
 
@@ -191,8 +190,13 @@ def render_cv(base_path: str | Path, cv: TailoredCV, out_dir: Path, filename: st
     p = base.doc.paragraphs
     _set_text(p[base.title_idx], cv.titre)
     _set_text(p[base.hook_idx], cv.accroche)
-    for idx, text in zip(base.bullet_idxs, cv.puces):
-        _set_text(p[idx], text)
+    if cv.puces:
+        for idx, text in zip(base.bullet_idxs, cv.puces):
+            _set_text(p[idx], text)
+    else:
+        for idx in base.bullet_idxs:
+            el = p[idx]._element
+            el.getparent().remove(el)
     _set_text(p[base.skills_text_idx], " · ".join(cv.competences))
     out_dir.mkdir(parents=True, exist_ok=True)
     out = out_dir / f"{filename}.docx"

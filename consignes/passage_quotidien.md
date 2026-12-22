@@ -23,7 +23,7 @@ Claude du candidat : pas de clé API, pas de serveur. Les règles sont les même
 5. **CV** : écrire un JSON `{"titre", "accroche", "puces": [], "competences" (recopiées du CV)}` (pas de puces chiffrées depuis le 10/12 : `render` retire celles du CV de base ; 1re phrase de l'accroche fixe, voir profil.toml) puis
    `python -m cocow render cv.json <CV de base> candidatures/AAAA-MM-JJ CV_Loic_Legrand_<Entreprise>`.
    Corriger tout avertissement « chiffres absents ».
-6. **Email** : règles de `[redaction]` du profil ; offre = citer l'intitulé ; spontanée = citer l'actualité.
+6. **Email** : modèle validé par Loïc le 22/12 (constat, ce que Loïc ferait en interne, puis « aujourd'hui en externe chez Moustic », voir profil.toml) et règles de `[redaction]` ; offre = citer l'intitulé ; spontanée = citer l'actualité.
    Signature du profil. Aucun résultat chiffré de client, ni dans l'email ni en haut du CV.
 7. **Gmail** : créer un brouillon par candidature (destinataire, objet = un constat marketing vérifié que l'entreprise ignore (règle du 22/12, voir profil.toml), expliqué dans le 1er paragraphe, corps, CV PDF en pièce jointe si
    possible). Le connecteur Gmail ne joint que les fichiers de /home/claude : copier d'abord le PDF

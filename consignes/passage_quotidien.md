@@ -25,7 +25,7 @@ Claude du candidat : pas de clé API, pas de serveur. Les règles sont les même
    Corriger tout avertissement « chiffres absents ».
 6. **Constat** (règle de Loïc du 23/12) : pas d'information facile à trouver (une langue manquante, pas d'avis...). Chercher en profondeur :
    chiffres du secteur (fédération, presse spécialisée), habitudes d'achat des clients, concurrents, nouveaux marchés, puis le lien précis (un levier marketing qui peut augmenter leur chiffre d'affaires, pas une certification ou de la RSE)
-   avec l'entreprise. Modèle : l'email Deltatec (caméras thermiques, satellites anti-incendie, budget de l'ESA). Mieux vaut moins de candidatures que des banalités.
+   avec l'entreprise. Pas d'angle qui demande le néerlandais ou l'allemand (Loïc ne les parle pas, règle du 24/12). Modèle : l'email Deltatec (caméras thermiques, satellites anti-incendie, budget de l'ESA). Mieux vaut moins de candidatures que des banalités.
 7. **Email** : modèle validé par Loïc le 22/12 (constat, ce que Loïc ferait en interne, puis « aujourd'hui en externe chez Moustic », voir profil.toml) et règles de `[redaction]` ; offre = citer l'intitulé ; spontanée = citer l'actualité.
    Signature du profil. Aucun résultat chiffré de client, ni dans l'email ni en haut du CV.
 8. **Gmail** : créer un brouillon par candidature (destinataire, objet = un constat marketing vérifié que l'entreprise ignore (règle du 22/12, voir profil.toml), expliqué dans le 1er paragraphe, corps, CV PDF en pièce jointe si

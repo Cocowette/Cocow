@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Candidatures à valider</h1>
+{% if not gmail_ok %}<p class="card warn">Gmail n'est pas encore configuré : tu peux relire et télécharger les CV, mais pas envoyer.</p>{% endif %}
+{% for a in apps %}
+<article class="card app">
+  <div class="opp-head">
+    <span class="badge {{ a.kind }}">{{ {'offre':'Offre','signal':'Signal','manuel':'Spontanée'}[a.kind] }}</span>
+    <h3>{{ a.company }} — {{ a.title }}</h3>
+    {% if a.score is not none %}<span class="score s{{ (a.score // 20) }}">{{ a.score }}</span>{% endif %}
+  </div>
+  {% if a.status == 'erreur' %}<p class="flash err">Dernier envoi en échec : {{ a.error }}</p>{% endif %}
+  {% if a.warnings %}<p class="flash err">{{ a.warnings | replace('\n', ' · ') }}</p>{% endif %}
+  <p class="muted">{{ a.summary or '' }}{% if a.url %} · <a href="{{ a.url }}" target="_blank" rel="noopener">source</a>{% endif %}</p>
+  <form method="post" action="/file/{{ a.id }}">
+    <label>Destinataire
+      <input name="to_email" value="{{ a.to_email or '' }}" list="contacts{{ a.id }}">
+      <datalist id="contacts{{ a.id }}">{% for c in others[a.id] %}<option value="{{ c.email }}">{{ c.name or '' }} · {{ CONF_LABELS.get(c.confidence, c.confidence) }}</option>{% endfor %}</datalist>
+    </label>
+    {% if a.confidence %}<p class="contact">{{ a.contact_name or '' }}{% if a.contact_role %} ({{ a.contact_role }}){% endif %} · <b>{{ CONF_LABELS.get(a.confidence, a.confidence) }}</b>
+      {% if a.contact_source %} · <a href="{{ a.contact_source }}" target="_blank" rel="noopener">où l'adresse a été trouvée</a>{% endif %}
+      {% if a.contact_note %} · {{ a.contact_note }}{% endif %}</p>{% endif %}
+    {% if others[a.id]|length > 1 %}
+    <details><summary>Autres adresses trouvées ({{ others[a.id]|length }})</summary><ul>
+      {% for c in others[a.id] %}<li><code>{{ c.email }}</code> {{ c.name or '' }} · {{ CONF_LABELS.get(c.confidence, c.confidence) }}{% if c.source_url %} · <a href="{{ c.source_url }}" target="_blank" rel="noopener">source</a>{% endif %}</li>{% endfor %}
+    </ul></details>
+    {% endif %}
+    <label>Objet <input name="subject" value="{{ a.subject or '' }}"></label>
+    <label>Message <textarea name="body" rows="14">{{ a.body or '' }}</textarea></label>
+    <p>CV adapté : <a href="/cv/{{ a.id }}">{{ a.cv_path.split('/')[-1] if a.cv_path else '—' }}</a> · <a href="/cv/{{ a.id }}?fmt=docx">version Word</a></p>
+    {% set ok, why = eligible[a.id] %}
+    <p class="muted">{% if ok %}Partirait en envoi automatique.{% else %}Resterait à valider en mode automatique : {{ why }}.{% endif %}</p>
+    <div class="actions">
+      <button class="primary" name="action" value="send" {% if not gmail_ok %}disabled{% endif %}>Envoyer</button>
+      <button name="action" value="save">Enregistrer</button>
+      <button name="action" value="reject" class="danger">Rejeter</button>
+    </div>
+  </form>
+</article>
+{% else %}
+<p class="muted">Aucune candidature en attente. Va dans <a href="/opportunites">Opportunités</a> pour en préparer une.</p>
+{% endfor %}
+{% endblock %}

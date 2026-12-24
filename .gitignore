@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.env
+.venv/
+data/*
+!data/.gitkeep
+!data/profil.example.toml
+*.db
+.pytest_cache/

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Réglages</h1>
+<form method="post" action="/reglages" class="card grid">
+  <label>Mode d'envoi
+    <select name="send_mode">
+      <option value="validation" {% if values.send_mode == 'validation' %}selected{% endif %}>Validation : rien ne part sans mon clic</option>
+      <option value="auto" {% if values.send_mode == 'auto' %}selected{% endif %}>Automatique : envoyer les candidatures sûres</option>
+    </select>
+  </label>
+  <label>Envois maximum par jour <input type="number" name="max_sends_per_day" min="0" max="20" value="{{ values.max_sends_per_day }}"></label>
+  <label>Score minimum pour retenir <input type="number" name="min_score" min="0" max="100" value="{{ values.min_score }}"></label>
+  <label>Candidatures préparées par recherche <input type="number" name="max_prepare_per_run" min="0" max="20" value="{{ values.max_prepare_per_run }}"></label>
+  <label>Heure de la recherche quotidienne <input type="time" name="daily_run_time" value="{{ values.daily_run_time }}"></label>
+  <label class="check"><input type="checkbox" name="daily_run_enabled" value="1" {% if values.daily_run_enabled == '1' %}checked{% endif %}> Recherche automatique chaque jour</label>
+  <label class="check wide"><input type="checkbox" name="auto_allow_pattern_emails" value="1" {% if values.auto_allow_pattern_emails == '1' %}checked{% endif %}> En mode automatique, accepter aussi les adresses déduites d'un format confirmé (déconseillé)</label>
+  <p class="muted wide">En mode automatique, une candidature ne part seule que si : l'adresse est vérifiée (lue sur une page) ou indiquée dans l'offre, ou c'est une adresse RH ; aucun chiffre inconnu n'a été repéré ; le score atteint le minimum ; le plafond du jour n'est pas atteint. Jamais vers info@.</p>
+  <button class="primary">Enregistrer</button>
+</form>
+<section class="card">
+  <h2>Ne jamais contacter</h2>
+  <form method="post" action="/reglages/exclure" class="grid">
+    <label>Entreprise <input name="company" required></label>
+    <label>Raison <input name="reason"></label>
+    <button>Exclure</button>
+  </form>
+  <ul>{% for c in excluded %}<li>{{ c.name }} · {{ c.exclusion_reason if c.excluded else 'déjà contactée' }}</li>{% endfor %}</ul>
+</section>
+<section class="card">
+  <h2>Dernières recherches</h2>
+  {% for r in runs %}<details><summary>{{ r.started_at|date_fr }}{% if not r.finished_at %} (en cours){% endif %}</summary><pre class="log">{{ r.log }}</pre></details>{% else %}<p class="muted">Aucune.</p>{% endfor %}
+</section>
+{% endblock %}

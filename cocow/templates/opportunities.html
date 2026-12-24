@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Opportunités</h1>
+<div class="tabs">
+{% for s, label in [('qualifiee','Retenues'),('nouvelle','À trier'),('preparee','Préparées'),('envoyee','Envoyées'),('ecartee','Écartées'),('toutes','Toutes')] %}
+  <a href="?statut={{ s }}" {% if statut == s %}class="on"{% endif %}>{{ label }}</a>
+{% endfor %}
+</div>
+<details class="card">
+  <summary>Ajouter une entreprise à la main</summary>
+  <form method="post" action="/entreprises" class="grid">
+    <label>Entreprise <input name="company" required></label>
+    <label>Site web <input name="website" placeholder="https://"></label>
+    <label class="wide">Pourquoi elle t'intéresse <input name="reason" placeholder="ex. rachetée en novembre, recrute beaucoup"></label>
+    <button class="primary">Ajouter</button>
+  </form>
+</details>
+{% for o in rows %}
+<article class="card opp">
+  <div class="opp-head">
+    <span class="badge {{ o.kind }}">{{ {'offre':'Offre','signal':'Signal','manuel':'Manuel'}[o.kind] }}</span>
+    <h3>{{ o.company }} — {{ o.title }}</h3>
+    {% if o.score is not none %}<span class="score s{{ (o.score // 20) }}">{{ o.score }}</span>{% endif %}
+  </div>
+  <p>{{ o.summary or '' }}</p>
+  <p class="muted">{{ o.location or '' }}{% if o.distance_km %} · {{ o.distance_km }} km{% endif %}{% if o.size_fte %} · {{ o.size_fte }} ETP{% endif %}{% if o.sector %} · {{ o.sector }}{% endif %}{% if o.published %} · {{ o.published }}{% endif %}
+  {% if o.url %} · <a href="{{ o.url }}" target="_blank" rel="noopener">source</a>{% endif %}</p>
+  {% if o.score_reason %}<p class="reason">{{ o.score_reason }}</p>{% endif %}
+  <div class="actions">
+    {% if o.status in ('qualifiee', 'nouvelle') %}
+    <form method="post" action="/opportunites/{{ o.id }}/preparer"><button class="primary">Préparer la candidature</button></form>
+    <form method="post" action="/opportunites/{{ o.id }}/ecarter"><button>Écarter</button></form>
+    {% elif o.status == 'ecartee' %}
+    <form method="post" action="/opportunites/{{ o.id }}/retenir"><button>Retenir quand même</button></form>
+    {% endif %}
+  </div>
+</article>
+{% else %}
+<p class="muted">Rien ici pour l'instant.</p>
+{% endfor %}
+{% endblock %}

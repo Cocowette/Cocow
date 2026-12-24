@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Cocow{% endblock %} · candidatures</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="/">Cocow</a>
+  <nav>
+    <a href="/" {% if request.url.path == '/' %}class="on"{% endif %}>Tableau de bord</a>
+    <a href="/opportunites" {% if request.url.path.startswith('/opportunites') %}class="on"{% endif %}>Opportunités</a>
+    <a href="/file" {% if request.url.path.startswith('/file') %}class="on"{% endif %}>À valider</a>
+    <a href="/envoyees" {% if request.url.path.startswith('/envoyees') %}class="on"{% endif %}>Envoyées</a>
+    <a href="/reglages" {% if request.url.path.startswith('/reglages') %}class="on"{% endif %}>Réglages</a>
+  </nav>
+</header>
+<main>
+{% if msg %}<p class="flash">{{ msg }}</p>{% endif %}
+{% block content %}{% endblock %}
+</main>
+</body>
+</html>

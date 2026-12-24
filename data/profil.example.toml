@@ -1,0 +1,66 @@
+# Profil du candidat et règles de l'outil.
+# Copie ce fichier en data/profil.toml et remplis-le. data/profil.toml n'est jamais
+# envoyé sur GitHub (voir .gitignore) : tes coordonnées et tes chiffres restent chez toi.
+
+[candidat]
+prenom = "Prénom"
+nom = "Nom"
+email = "prenom.nom@gmail.com"
+telephone = "+32 400 00 00 00"
+ville = "Liège"
+linkedin = "https://www.linkedin.com/in/ton-profil"
+# CV Word de base, dont l'outil réécrit le haut (titre, accroche, 3 puces, compétences).
+cv_base = "data/CV_base.docx"
+
+[criteres]
+poste_vise = "Directeur marketing (CMO) dans une PME"
+intitules = ["Directeur marketing", "CMO", "Head of Marketing", "Responsable marketing", "Directeur commercial et marketing", "Marketing & Communication Manager", "Marketingdirecteur"]
+ville_centre = "Liège"
+rayon_km = 50
+secteurs = ["B2C", "B2B industriel"]
+taille_min_etp = 10
+# Pour les candidatures spontanées, on préfère les PME de cette taille.
+taille_ideale_spontanee = [10, 80]
+taille_max_etp = 250
+remuneration = "environ 4 000 € brut par mois + avantages (voiture surtout)"
+exclure = ["agences de communication ou de marketing", "postes juniors ou d'exécution", "entreprises de moins de 10 personnes", "plus de 50 km de Liège"]
+
+[profil]
+# Ce que l'IA a le droit de dire sur toi. Elle ne doit rien inventer en dehors de ces faits.
+resume = """
+Décris ici ton rôle actuel, honnêtement (ex. : interface entre des PME clientes et une agence,
+nombre de collègues, freelances gérés). Ne pas surévaluer le niveau de management.
+"""
+faits = [
+  "Fait chiffré n°1, vérifiable, avec sa source si possible.",
+  "Fait chiffré n°2.",
+]
+pitch = "Stratégie claire, traduite en actions, résultats mesurés."
+
+[redaction]
+ton = "simple, direct, chaleureux, pas « corpo »"
+regles = [
+  "Vouvoyer le destinataire.",
+  "Corps d'email de 120 à 180 mots, sans formules creuses.",
+  "Citer précisément l'offre ou l'actualité de l'entreprise dans la première phrase.",
+  "Un ou deux chiffres maximum, tirés uniquement des faits du profil.",
+  "Terminer par une proposition concrète : un échange de 20 minutes.",
+  "Ne jamais écrire que le candidat dirige un département ou encadre une équipe.",
+]
+signature = """
+Prénom Nom
++32 400 00 00 00
+https://www.linkedin.com/in/ton-profil
+"""
+
+[exclusions]
+# Entreprises à ne jamais contacter (refus, déjà en cours, pas intéressé...).
+entreprises = []
+# Candidatures déjà envoyées hors outil : jamais de doublon.
+deja_contactees = []
+
+[contacts]
+# Ordre de préférence des destinataires.
+preference = ["CEO ou administrateur délégué", "Directeur général", "Responsable RH"]
+# Adresses génériques qu'on évite (on ne les utilise qu'en dernier recours, jamais en envoi automatique).
+eviter_prefixes = ["info", "contact", "hello", "bonjour", "admin", "office", "secretariat", "accueil", "commande", "sales", "vente"]
